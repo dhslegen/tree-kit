@@ -32,4 +32,33 @@ class BeanCopierTest {
         BeanCopier.copy(null, new Bean());
         BeanCopier.copy(new Bean(), null);
     }
+
+    @Data
+    static class Source {
+        private Long id;
+        private String name;
+        private String extra;
+    }
+
+    @Data
+    static class Target {
+        private Long id;
+        private String name;
+        private Integer onlyInTarget;
+    }
+
+    @Test
+    void 跨不同类按同名属性拷贝交集字段() {
+        Source src = new Source();
+        src.setId(9L);
+        src.setName("cross");
+        src.setExtra("ignored-by-absence");
+        Target dst = new Target();
+        // 不同类：走 sourceResults 按名查找分支；交集 id/name 拷贝，
+        // src 独有 extra、dst 独有 onlyInTarget 各自不受影响
+        BeanCopier.copy(src, dst);
+        assertThat(dst.getId()).isEqualTo(9L);
+        assertThat(dst.getName()).isEqualTo("cross");
+        assertThat(dst.getOnlyInTarget()).isNull();
+    }
 }
