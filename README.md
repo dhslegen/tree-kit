@@ -11,7 +11,7 @@
 <dependency>
     <groupId>com.dahaoshen</groupId>
     <artifactId>tree-kit</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
 
