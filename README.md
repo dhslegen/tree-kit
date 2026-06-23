@@ -27,15 +27,25 @@ public class MenuNode extends AbstractTreeNode<Long, MenuNode> {
     private Long parentId;
     private String name;
     private Integer weight;
-    @Override public Comparable<?> getWeight() { return weight; }
+
+    @Override
+    public Comparable<?> getWeight() {
+        return weight;
+    }
+
+    @Override
+    public MenuNode createEmpty() {
+        return new MenuNode();
+    }
 }
 ```
 
 构建树：
 
 ```java
-List<MenuNode> flat = ...;            // 扁平列表
-MenuNode root = TreeUtil.build(flat, 0L);   // rootId = 0
+List<MenuNode> flat = ...;                        // 扁平列表（每个节点有 id/parentId）
+List<MenuNode> roots = TreeUtil.build(flat, 0L);  // rootId=0，返回顶层节点列表
+MenuNode single = TreeUtil.buildSingle(flat, 0L); // 或返回单一根节点
 // 子节点按 weight 升序；支持 filter / clone / 打印
 ```
 
